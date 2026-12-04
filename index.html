@@ -94,19 +94,22 @@
   }
 
   @media(max-width:900px){
-    .hero-boot{
-      position:absolute;inset:0;
-      width:100%;
-      z-index:1;
-    }
-    .hero-boot img{object-position:center 55%}
+    /* celular: el texto arriba sobre el fondo liso y la bota debajo,
+       completa y sin nada encima — ya no se enciman */
+    .hero-static{height:auto;overflow:visible;display:flex;flex-direction:column}
     .hero-copy{
-      position:relative;z-index:2;
-      display:block;
-      width:100%;
-      align-items:start;
-      padding:calc(env(safe-area-inset-top,0px) + 11vh) 26px 6vh;
+      order:1;position:relative;z-index:2;
+      display:block;width:100%;height:auto;
+      padding:calc(env(safe-area-inset-top,0px) + 4vh) 26px 22px;
     }
+    .hero-boot{
+      order:2;position:relative;inset:auto;
+      width:100%;aspect-ratio:1/1;z-index:1;
+    }
+    .hero-boot img{object-position:center 60%}
+    /* el borde de la foto se funde con el fondo de la página */
+    .hero-boot::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;z-index:2;pointer-events:none;
+      background:linear-gradient(to bottom,var(--paper),rgba(243,232,214,0))}
     .hero-copy-inner{max-width:none}
     .hero-copy h1{font-size:clamp(38px,10vw,64px);text-wrap:balance}
     .hero-copy .lead{font-size:16px;line-height:1.65;max-width:28ch}
@@ -296,6 +299,74 @@
   .p-finished .cap{color:var(--clay);text-shadow:none}
 
   .statement{padding:11vh 0;text-align:center}
+
+  /* enlace al catálogo */
+  .text-link{display:inline-block;margin-top:22px;font-size:13px;letter-spacing:.08em;color:var(--cognac-ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+  .text-link::after{content:" \2192"}
+  @media(min-width:900px){ .pad--split .text-link{grid-column:7/13;justify-self:start} }
+
+  /* preguntas frecuentes */
+  .faq-list{margin-top:36px;border-top:1px solid var(--line);max-width:760px}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:var(--serif);font-weight:500;font-size:clamp(19px,4.8vw,23px);color:var(--espresso)}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:22px;color:var(--cognac-ink);transition:transform .25s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{font-weight:300;font-size:15px;line-height:1.7;color:var(--clay);margin:0 0 22px;max-width:56ch}
+  @media(min-width:900px){ .faq.pad>.wrap{display:block} .faq-list{margin-top:52px} }
+
+  /* botón fijo en celular: aparece después del hero y se esconde en el formulario */
+  .m-cta{display:none}
+  @media(max-width:900px){
+    .m-cta{display:flex;align-items:center;justify-content:center;position:fixed;z-index:45;
+      left:16px;right:84px;bottom:calc(18px + env(safe-area-inset-bottom,0px));height:48px;
+      background:var(--espresso);color:var(--bone);border-radius:999px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+      box-shadow:0 6px 22px rgba(36,26,18,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+    .m-cta.show{opacity:1;transform:none;pointer-events:auto}
+
+    /* orden en celular: lo práctico primero, la historia después */
+    #page{display:flex;flex-direction:column}
+    #hero{order:1}
+    #details{order:2}
+    #how{order:3}
+    #exotic{order:4}
+    #yours{order:5}
+    #value{order:6}
+    #craft{order:7}
+    #designhelp{order:8}
+    #statement{order:9}
+    #proof{order:10}
+    #faq{order:11}
+    #apply{order:12}
+  }
+
+  /* built for growing brands — ficha de datos */
+  .specs-list{margin:40px 0 0;border-top:1px solid var(--line)}
+  .spec{padding:22px 0;border-bottom:1px solid var(--line)}
+  .spec dt{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);margin-bottom:8px}
+  .spec .spec-v{font-family:var(--serif);font-weight:500;font-size:clamp(22px,5.6vw,27px);line-height:1.15;color:var(--espresso);margin:0 0 6px}
+  .spec .spec-n{font-weight:300;font-size:15px;line-height:1.65;color:var(--clay);margin:0;max-width:46ch}
+  @media(min-width:900px){
+    .specs.pad>.wrap{display:block}
+    .specs-list{margin-top:56px}
+    .spec{display:grid;grid-template-columns:3fr 5fr 6fr;gap:32px;align-items:baseline;padding:28px 0}
+    .spec dt{margin:0}
+    .spec .spec-v{margin:0}
+  }
+
+  /* how it works — cuatro pasos numerados */
+  .steps-list{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+  .step{padding:26px 0;border-bottom:1px solid var(--line)}
+  .step-n{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:var(--cognac-ink);margin-bottom:14px}
+  .step h3{font-family:var(--serif);font-weight:500;font-size:clamp(21px,5.4vw,25px);color:var(--espresso);margin:0 0 6px}
+  .step p{font-weight:300;font-size:15px;line-height:1.65;color:var(--clay);margin:0;max-width:34ch}
+  @media(min-width:900px){
+    .steps.pad>.wrap{display:block}
+    .steps-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px}
+    .step{border-bottom:none;padding:34px 28px 8px 0}
+    .step+.step{padding-left:28px;border-left:1px solid var(--line)}
+    .step-n{font-size:40px;margin-bottom:22px}
+  }
   .statement p{font-family:var(--serif);font-weight:500;font-size:clamp(36px,10vw,82px);line-height:1.02;letter-spacing:-.015em;max-width:14ch;margin:0 auto}
 
   .trio{margin-top:44px;border-top:1px solid var(--line)}
@@ -523,6 +594,7 @@
 
 
 
+  .cta-note{font-size:12px;letter-spacing:.06em;color:var(--taupe);margin-top:14px}
   .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15px;background:var(--espresso);color:var(--bone);padding:15px 28px;border-radius:2px;text-decoration:none;transition:background .25s,transform .25s;margin-top:36px}
   .btn.btn--ghost{background:transparent;color:var(--espresso);padding:10px 0;border-bottom:1px solid var(--espresso);border-radius:0}
   .btn.btn--ghost:hover{background:transparent;color:var(--cognac-ink);border-color:var(--cognac-ink);transform:none}
@@ -564,6 +636,40 @@
     .film-copy-inner{max-width:none}
     .film-rail{display:none}
   }
+
+  /* ═══════════════════════════════════════════
+     CELULAR — espacios más cortos y navegación por secciones
+     (va al final para ganarle a las reglas anteriores)
+  ═══════════════════════════════════════════ */
+  .m-nav{display:none}
+  @media(max-width:900px){
+    .bar{padding:12px 20px}
+    .m-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 14px 10px;margin:0}
+    .m-nav::-webkit-scrollbar{display:none}
+    .m-nav a{flex:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+    .m-nav a.on{color:var(--espresso);border-color:rgba(36,26,18,.25);background:rgba(251,246,236,.6)}
+    #page section[id]{scroll-margin-top:112px}
+
+    .pad{padding:32px 0}
+    .statement{padding:36px 0}
+    .eyebrow{margin-bottom:12px}
+    .body,.lead{margin-top:14px}
+    .pad--split .plate{margin-top:22px}
+    .steps-list,.specs-list,.faq-list{margin-top:22px}
+    .step{padding:16px 0}
+    .step-n{font-size:24px;margin-bottom:8px}
+    .spec{padding:15px 0}
+    .spec dt{margin-bottom:5px}
+    .trio{margin-top:22px}
+    .trio .item{padding:15px 0}
+    .faq-item summary{padding:15px 0}
+    .faq-item p{margin-bottom:16px}
+    .text-link{margin-top:16px}
+    .field{margin-bottom:16px}
+    .apply form{margin-top:24px}
+    .hero-copy .btn{margin-top:20px}
+    footer{padding:32px 0 96px}
+  }
 </style>
 </head>
 <body>
@@ -573,9 +679,18 @@
       <a class="brand" href="#top">Terraloma</a>
       <span class="loc">León, Guanajuato — México</span>
     </div>
+    <nav class="m-nav" aria-label="Sections">
+      <a href="#details">Details</a>
+      <a href="#how">Process</a>
+      <a href="#exotic">Leathers</a>
+      <a href="#craft">Workshop</a>
+      <a href="#faq">FAQ</a>
+      <a href="#apply">Apply</a>
+    </nav>
   </header>
   <a name="top"></a>
 
+  <main id="page">
   <!-- ══════ HERO — imagen fija de la bota + copy ══════ -->
   <section class="hero-static" id="hero">
     <picture class="hero-boot" aria-hidden="true">
@@ -587,28 +702,44 @@
         <p class="eyebrow reveal">Private-label boots · by partnership, from León</p>
         <h1 class="reveal d1">We make the boots of your brand.</h1>
         <p class="lead reveal d2">Handmade boots with the look of exotic leather, designed with you and built for your label alone. Your customers see your name — nobody sees us.</p>
-        <a class="btn reveal d3" href="#apply">Apply to become a partner</a>
+        <a class="btn reveal d3" href="#apply">Start your boot line</a>
+        <p class="cta-note reveal d3">Private-label manufacturing in León, México</p>
       </div>
     </div>
   </section>
 
   <!-- ══════ Copy en editorial normal ══════ -->
-  <section class="pad pad--split">
+  <section class="pad pad--split" id="exotic">
     <div class="wrap">
       <p class="eyebrow reveal">The exotic look, the smart way</p>
-      <h2 class="reveal d1">All the exotic.<br>None of the paperwork.</h2>
-      <p class="body reveal d2">Our boots carry the look and feel of caiman, python and ostrich — crafted in premium embossed leather. No exotic-skin permits, no customs trouble, no legal grey areas. The same head-turning look on your shelf, at a price that actually leaves you a margin.</p>
-      <figure class="plate plate--boot reveal d3"><img src="1q.png" alt="Black caiman-look boot floating on the page" loading="lazy"></figure>
+      <h2 class="reveal d1">The exotic look.<br>Crafted in genuine embossed leather.</h2>
+      <p class="body reveal d2">To be clear about what you get: these are not exotic skins. Every boot is made from genuine leather, embossed to carry the texture of caiman, python, ostrich and pirarucú. You skip the permits that real exotic skins require, and you get the same head-turning look on your shelf at a price that leaves you a margin.</p>
+      <a class="text-link reveal d3" href="catalogo.html">See leathers, toes and models in the catalogue</a>
+      <figure class="plate plate--boot reveal d3"><img src="1q.png" alt="Black caiman-look boot floating on the page" width="752" height="1344" loading="lazy"></figure>
     </div>
   </section>
 
-  <section class="statement">
+  <section class="statement" id="statement">
     <div class="wrap">
       <p class="reveal">Boots worth putting your name on.</p>
     </div>
   </section>
 
-  <section class="pad pad--split pad--image-right">
+  <!-- ══════ HOW IT WORKS — el proceso, temprano en la página ══════ -->
+  <section class="pad steps" id="how">
+    <div class="wrap">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal d1">From your idea to your collection.</h2>
+      <ol class="steps-list">
+        <li class="step reveal"><span class="step-n">01</span><h3>Tell us about your brand</h3><p>Share your concept, quantities and customization needs.</p></li>
+        <li class="step reveal d1"><span class="step-n">02</span><h3>Develop your sample</h3><p>Review designs, materials and branding options.</p></li>
+        <li class="step reveal d2"><span class="step-n">03</span><h3>Approve production</h3><p>Confirm specifications, pricing and production schedule.</p></li>
+        <li class="step reveal d3"><span class="step-n">04</span><h3>Receive your collection</h3><p>Your finished boots, manufactured for your brand.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pad pad--split pad--image-right" id="craft">
     <div class="wrap">
       <p class="eyebrow reveal">Made in León</p>
       <h2 class="reveal d1">Forty years<br>at the bench.</h2>
@@ -617,7 +748,7 @@
     </div>
   </section>
 
-  <section class="pad pad--split">
+  <section class="pad pad--split" id="designhelp">
     <div class="wrap">
       <p class="eyebrow reveal">From an idea to a finished pair</p>
       <h2 class="reveal d1">You don't need to know boots. You need a brand worth making them for.</h2>
@@ -626,7 +757,7 @@
     </div>
   </section>
 
-  <section class="pad pad--split pad--image-right">
+  <section class="pad pad--split pad--image-right" id="value">
     <div class="wrap">
       <p class="eyebrow reveal">What partnering with Terraloma gives you</p>
       <h2 class="reveal d1">A boot line that looks luxury —<br>and pays like one.</h2>
@@ -639,15 +770,31 @@
     </div>
   </section>
 
-  <section class="pad pad--split">
+  <section class="pad pad--split" id="yours">
     <div class="wrap">
       <h2 class="reveal">Your design,<br>and yours alone.</h2>
       <p class="body reveal d1">Whatever we build together stays yours — your toe, your leather, your stitch, your logo in every pair. We never resell your design or hand it to another brand. It's your boot. We just make it real.</p>
-      <figure class="plate plate--sole reveal d2"><img src="your-brand.png" alt="A boot sole stamped with the partner's brand" loading="lazy"></figure>
+      <figure class="plate plate--sole reveal d2"><img src="your-brand.png" alt="A boot sole stamped with the partner's brand" width="752" height="1344" loading="lazy"></figure>
     </div>
   </section>
 
-  <section class="proof pad">
+  <!-- ══════ BUILT FOR GROWING BRANDS — datos para saber si eres candidato ══════ -->
+  <section class="pad specs" id="details">
+    <div class="wrap">
+      <p class="eyebrow reveal">The details</p>
+      <h2 class="reveal d1">Built for growing brands.</h2>
+      <dl class="specs-list">
+        <div class="spec reveal"><dt>Minimum order</dt><dd class="spec-v">14 pairs per style</dd><dd class="spec-n">Small enough to test a line. Mix sizes within each style.</dd></div>
+        <div class="spec reveal d1"><dt>Samples</dt><dd class="spec-v">Paid sample first</dd><dd class="spec-n">Approve fit, leather and branding before production starts.</dd></div>
+        <div class="spec reveal d2"><dt>Customization</dt><dd class="spec-v">Your name on every pair</dd><dd class="spec-n">Debossed logo, branded insole, custom box and dust cover, embroidery, stitching and toe shape.</dd></div>
+        <div class="spec reveal d3"><dt>Materials</dt><dd class="spec-v">Exotic-look embossed leather</dd><dd class="spec-n">Caiman, ostrich, python, pirarucú, stingray and braided finishes.</dd></div>
+        <div class="spec reveal d3"><dt>Pricing</dt><dd class="spec-v">Quoted per project</dd><dd class="spec-n">Every line is different, so we price yours once we know what you need.</dd></div>
+        <div class="spec reveal d3"><dt>Shipping</dt><dd class="spec-v">USA, Canada and beyond</dd><dd class="spec-n">We ship from León to the United States, Canada and other countries, and we handle customs for you.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="proof pad" id="proof">
     <div class="wrap">
       <p class="eyebrow reveal">The brands we build for</p>
       <p class="quote reveal d1">The Millinery — a luxury hat house in New Jersey — is one of the brands that trusts Terraloma with its boots.</p>
@@ -655,10 +802,26 @@
     </div>
   </section>
 
+  <!-- ══════ FAQ ══════ -->
+  <section class="pad faq" id="faq">
+    <div class="wrap">
+      <p class="eyebrow reveal">Questions</p>
+      <h2 class="reveal d1">Before you start.</h2>
+      <div class="faq-list">
+        <details class="faq-item reveal"><summary>What is the minimum order?</summary><p>14 pairs per style. You can mix sizes within each style.</p></details>
+        <details class="faq-item reveal"><summary>Do I need a sample first?</summary><p>Yes. We make a paid sample before production so you can approve the fit, the leather and your branding.</p></details>
+        <details class="faq-item reveal"><summary>What can I customize?</summary><p>Your logo debossed on the sole, a branded insole, a custom box and dust cover, embroidery, stitching, toe shape, leather and colors.</p></details>
+        <details class="faq-item reveal"><summary>Are these real exotic skins?</summary><p>No. Every boot is made from genuine leather, embossed to carry the look of caiman, python, ostrich and pirarucú.</p></details>
+        <details class="faq-item reveal"><summary>Where do you ship?</summary><p>From León to the United States, Canada and other countries. We handle customs for you.</p></details>
+        <details class="faq-item reveal"><summary>How much does it cost?</summary><p>Every line is different, so we quote each project once we know what you need.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="apply pad" id="apply">
     <div class="wrap">
-      <h2 class="reveal">Apply to become a partner.</h2>
-      <p class="lead reveal d1">We take on a few brands at a time and we're selective about the fit. Tell us about yours — we'll see if it's a match.</p>
+      <h2 class="reveal">Start your boot line.</h2>
+      <p class="lead reveal d1">Tell us about your brand and what you have in mind — we'll get back to you with next steps.</p>
       <form id="applyForm" class="reveal d2">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required placeholder="First and last name"></div>
@@ -691,6 +854,10 @@
       <p class="backup reveal d3">Prefer to talk first? <a href="#" data-wa>Message us on WhatsApp.</a></p>
     </div>
   </section>
+
+  </main>
+
+  <a class="m-cta" href="#apply" aria-hidden="true" tabindex="-1">Start your boot line</a>
 
   <footer>
     <div class="wrap">
@@ -764,6 +931,35 @@ window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',wind
 
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.16,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+/* navegación móvil: marca la sección en la que vas y la mantiene a la vista */
+(function(){
+  var nav=document.querySelector('.m-nav'); if(!nav||!('IntersectionObserver' in window)) return;
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var io2=new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){
+        var on=a.getAttribute('href')==='#'+e.target.id;
+        a.classList.toggle('on',on);
+        if(on) nav.scrollTo({left:a.offsetLeft-14,behavior:'smooth'});
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){ var t=document.querySelector(a.getAttribute('href')); if(t) io2.observe(t); });
+})();
+
+
+/* botón fijo en celular: visible solo cuando ya pasaste el hero y no estás en el formulario */
+(function(){
+  var cta=document.querySelector('.m-cta'); if(!cta||!('IntersectionObserver' in window)) return;
+  var heroOn=true, formOn=false, footOn=false;
+  function upd(){ var on=!heroOn&&!formOn&&!footOn; cta.classList.toggle('show',on); cta.setAttribute('aria-hidden',on?'false':'true'); cta.tabIndex=on?0:-1; }
+  function watch(el,set){ if(!el) return; new IntersectionObserver(function(en){ set(en[0].isIntersecting); upd(); },{threshold:0}).observe(el); }
+  watch(document.querySelector('.hero-copy .btn'),function(v){heroOn=v;});
+  watch(document.getElementById('apply'),function(v){formOn=v;});
+  watch(document.querySelector('footer'),function(v){footOn=v;});
+})();
+
 
 /* custom select: construye un panel elegante a partir del <select> nativo
    y lo mantiene sincronizado para que el form envíe el valor correctamente */
