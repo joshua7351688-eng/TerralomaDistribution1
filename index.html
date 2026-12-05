@@ -670,6 +670,10 @@
     .hero-copy .btn{margin-top:20px}
     footer{padding:32px 0 96px}
   }
+  /* Foto con fondo propio: sin degradado oscuro ni marco, bordes difuminados contra la página */
+  .plate.plate--clean{aspect-ratio:auto!important;max-width:520px;background:transparent;border-radius:0}
+  .plate.plate--clean::after{display:none}
+  .plate--clean img{height:auto!important;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 </style>
 </head>
 <body>
@@ -715,7 +719,7 @@
       <h2 class="reveal d1">The exotic look.<br>Crafted in genuine embossed leather.</h2>
       <p class="body reveal d2">To be clear about what you get: these are not exotic skins. Every boot is made from genuine leather, embossed to carry the texture of caiman, python, ostrich and pirarucú. You skip the permits that real exotic skins require, and you get the same head-turning look on your shelf at a price that leaves you a margin.</p>
       <a class="text-link reveal d3" href="catalogo.html">See leathers, toes and models in the catalogue</a>
-      <figure class="plate plate--boot reveal d3"><img src="1q.png" alt="Black caiman-look boot floating on the page" width="752" height="1344" loading="lazy"></figure>
+      <figure class="plate reveal d3"><img src="tierra.webp" alt="Brown caiman-look boots with star-cut black shafts, crossed over desert ground" width="2048" height="2048" style="object-position:75% 50%" loading="lazy"></figure>
     </div>
   </section>
 
@@ -766,7 +770,7 @@
         <div class="item"><h3>Margin that makes sense</h3><p>Premium perception, sane economics.</p></div>
         <div class="item"><h3>A brand that looks bigger</h3><p>Your own line makes your label look established.</p></div>
       </div>
-      <figure class="plate reveal d3"><img src="case.webp" alt="Boxes with a partner brand ready to ship" loading="lazy"></figure>
+      <figure class="plate reveal d3"><img src="cajas.webp" alt="American Town Boots boxes packed and ready to ship from our workshop" width="802" height="1130" style="object-position:50% 70%" loading="lazy"></figure>
     </div>
   </section>
 
@@ -774,7 +778,7 @@
     <div class="wrap">
       <h2 class="reveal">Your design,<br>and yours alone.</h2>
       <p class="body reveal d1">Whatever we build together stays yours — your toe, your leather, your stitch, your logo in every pair. We never resell your design or hand it to another brand. It's your boot. We just make it real.</p>
-      <figure class="plate plate--sole reveal d2"><img src="your-brand.png" alt="A boot sole stamped with the partner's brand" width="752" height="1344" loading="lazy"></figure>
+      <figure class="plate plate--clean reveal d2"><img src="sol.webp" alt="Leather boot sole stamped with YOUR BRAND" width="1696" height="2528" style="height:auto" loading="lazy"></figure>
     </div>
   </section>
 
